@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Strata monitor panel",
+    "description": "Shows a Strata Terminal monitor strip below the composer: model, live request state, decode speed, GPU usage, totals, and recent requests. Read-only data is proxied through the DSH web server because the Strata server sends no CORS headers.",
+    "detail": "docs/DETAIL.md"
+  }
+}
