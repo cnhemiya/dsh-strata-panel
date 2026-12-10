@@ -1,0 +1,15 @@
+- insert:
+    - id: strata-panel
+      name: '@local/dsh-strata-panel'
+      config:
+        # Strata Terminal 服务器地址；改了这里需要重启 DSH 生效。
+        baseUrl: 'http://127.0.0.1:8080'
+        # 服务器设了 api_key 时填；未设 key 留空。
+        apiKey: ''
+        # 单次上游请求超时（毫秒）。
+        timeoutMs: 5000
+        # 成功响应的内存缓存时长（毫秒），0 = 不缓存。
+        cacheMs: 800
+        # 是否允许面板运行时通过 baseUrl 参数覆盖代理目标。
+        # 覆盖会把代理可达范围扩大到任意 http/https 地址，收紧部署时可设为 false。
+        allowBaseUrlOverride: true

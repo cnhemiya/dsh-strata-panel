@@ -1,0 +1,11 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M8 23A10 10 0 0 1 28 23" stroke="url(#sp-gauge-grad)" stroke-width="3" stroke-linecap="round" />
+  <path d="M18 23L23.6 17.2" stroke="#658EFF" stroke-width="2.4" stroke-linecap="round" />
+  <circle cx="18" cy="23" r="2.2" fill="#658EFF" />
+  <defs>
+    <linearGradient id="sp-gauge-grad" x1="8" y1="23" x2="28" y2="23" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#41E1AC" />
+      <stop offset="1" stop-color="#658EFF" />
+    </linearGradient>
+  </defs>
+</svg>
