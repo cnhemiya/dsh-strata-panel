@@ -48,8 +48,6 @@ dsh plugin --profile web add github:cnhemiya/dsh-strata-panel
 > profile); substitute another profile name as needed.
 > This repository is an open-source project (MulanPSL-2); the URL and clone
 > command are public information.
-> **The remote repository currently has no commits yet**; the source-install
-> commands above work only after the first push.
 
 **Applying changes**: plugin code or `cordis.patch.yml` changes require a **DSH restart**;
 UI-only changes need a page refresh.

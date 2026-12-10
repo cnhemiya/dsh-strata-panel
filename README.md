@@ -41,7 +41,6 @@ dsh plugin --profile web add github:cnhemiya/dsh-strata-panel
 
 > 注：profile 名可更换——示例用 `web`（最常用的 profile）；安装进其他 profile 时换成对应名字。
 > 本仓库为开源项目（MulanPSL-2），仓库地址与 clone 命令可公开引用。
-> **远程仓库当前尚未推送任何提交**，上述源码安装命令须在首次推送后方可执行。
 
 **生效规则**：插件代码或 `cordis.patch.yml` 改动需**重启 DSH**；仅界面改动刷新页面即可。
 

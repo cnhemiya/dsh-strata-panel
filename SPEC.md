@@ -37,7 +37,7 @@
 - 许可证：MulanPSL-2（见 [LICENSE](LICENSE) 与 package.json `license` 字段）
 - Changelog：[docs/changelog/](docs/changelog/) 目录级登记；现有 `docs/changelog/changelog-v1.0.0.md`；
   规约见 [docs/spec/changelog-rules.md](docs/spec/changelog-rules.md)
-- git：尚无提交（首次提交待做）
+- git：首次提交与附注 tag `v1.0.0` 已推送 origin（取数：`git ls-remote origin`）
 - 测试：60 例（取数：`npm test`；静态计数：`grep -o "test('" test/*.test.js | wc -l`）
 - 文档自检：`npm run doc:guard` 全 0
 
