@@ -52,7 +52,7 @@ Client 半在 composer dock 渲染状态条 + 向上浮层详情面板。以目�
 - `✅ 已完成`
 
 模板中的状态字段必须使用上述带符号形式；不得只写"待处理/进行中/已完成"而不带符号。
-适用范围：工作状态标志与模板中的状态字段；issue-ledger 等规范内部状态列仍按 SPEC.md
+适用范围：工作状态标志与模板中的状态字段；台账等规范内部状态列仍按 SPEC.md
 维护规约的状态词表（其 `✅ 已修` 形式与本约定的完成符号对齐）。
 
 ### 工作目录与工作标志
@@ -73,7 +73,7 @@ Client 半在 composer dock 渲染状态条 + 向上浮层详情面板。以目�
 - `SPEC.md` — 规范索引（编号 → 分册、当前基线、维护规约）
 - `docs/spec/behavior-contracts.md` — 对外契约（C）；改路由/配置/locale 管线前必读
 - `docs/spec/behavior-changes.md` — 已接受变更（AC）；`docs/spec/known-limitations.md` — 有意不修（KL）
-- `docs/spec/issue-ledger.md` — 未收口与待取证（OPEN/TBD/FND）
+- `docs/spec/issue-ledger-unresolved.md` / `docs/spec/issue-ledger-resolved.md` — 未解决与已解决台账（OPEN/TBD/FND）
 - `docs/DETAIL.md` — 功能、数据通路、配置、多语言维护、测试说明
 - `docs/manual/manual.md` / `docs/manual/manual.en.md` — 使用手册（中/英）
 - `README.md` / `README.en.md` — 仓库门面（中/英）

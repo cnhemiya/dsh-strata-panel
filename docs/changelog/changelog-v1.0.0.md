@@ -31,7 +31,7 @@ dsh-strata-panel 首个正式版本：DSH（DeepSeek Harness）Web 插件，在�
   `npm run build:locale` 生成并校验两语言键集一致
 - **测试与门禁**：60 例 node:test 单元测试（Host 代理 / Client 组件 / locale 一致性 / 生成器）；
   `npm run doc:guard` 文档自检（死链 / 文字死链 / 编号 / 重复定义 / 数字 / 版本）
-- **文档体系**：SPEC.md 索引 + docs/spec/ 九分册（契约 / 变更 / 已知限制 / 台账 /
+- **文档体系**：SPEC.md 索引 + docs/spec/ 十分册（契约 / 变更 / 已知限制 / 未解决台账 / 已解决台账 /
   changelog 规约 / 文档规约 / 代码规范 / 隐私规则 / 安装规约）、AGENTS.md、
   docs/DETAIL.md（含截图）、docs/references/strata-api.md
 
@@ -44,7 +44,7 @@ dsh-strata-panel 首个正式版本：DSH（DeepSeek Harness）Web 插件，在�
 ### 已知限制
 
 轮询而非 SSE、只读无控制操作、有界 SSRF 读回显（多重收紧 + 可关闭）、浮层 zIndex 硬编码待实测等，
-详见 docs/spec/known-limitations.md 与 docs/spec/issue-ledger.md。
+详见 docs/spec/known-limitations.md 与台账两分册（unresolved / resolved）。
 
 ### 许可证
 
@@ -87,9 +87,9 @@ an upward-opening overlay detail panel in the composer dock.
 - **Tests and gates**: 60 node:test unit tests (Host proxy / Client component / locale consistency /
   generator); `npm run doc:guard` documentation checks (links, textual links, ids, duplicates, numbers,
   versions)
-- **Documentation**: SPEC.md index with nine docs/spec/ volumes (contracts, changes, known
-  limitations, ledger, changelog rules, documentation rules, code standards, privacy rules,
-  installation), AGENTS.md, docs/DETAIL.md (with screenshots), docs/references/strata-api.md
+- **Documentation**: SPEC.md index with ten docs/spec/ volumes (contracts, changes, known limitations,
+  unresolved ledger, resolved ledger, changelog rules, documentation rules, code standards,
+  privacy rules, installation), AGENTS.md, docs/DETAIL.md (with screenshots), docs/references/strata-api.md
 
 ### Security
 
@@ -103,7 +103,7 @@ an upward-opening overlay detail panel in the composer dock.
 
 Polling instead of SSE, read-only (no load/unload controls), bounded SSRF read-echo (multiple
 mitigations plus an off switch), hardcoded overlay z-index pending real-browser evidence, and others —
-see docs/spec/known-limitations.md and docs/spec/issue-ledger.md.
+see docs/spec/known-limitations.md and the two ledger volumes (unresolved / resolved).
 
 ### License
 

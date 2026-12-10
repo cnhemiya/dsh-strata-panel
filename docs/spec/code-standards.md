@@ -14,11 +14,11 @@
 | CS-07 | 行为变更必须带锁住它的测试（同一提交）；断言针对可观察行为与派生值（如上下文占用 47.7%），不是"渲染不抛错" | 无测试的中间提交使 bisect 无意义；"不抛错"断言捕获不了回归 | `npm test` 全绿；抽查新用例断言的具体性 |
 | CS-08 | 测试替身默认不得启用副作用路径：React 替身的 effect 仅在测试传入收集器时执行；`fetch` 必须显式 stub | 真实踩坑：首渲染测试触发真实轮询链（定时器 + 真实 fetch），整套件挂起 | 套件应在秒级结束（取数：`npm test` 的 duration_ms）；变慢先查此条 |
 | CS-09 | 给代理新增转发目标或参数属于契约变更：先登记 AC，再改代码，再补 host 测试 | C-01 只读边界不得被"顺手加一个"侵蚀 | `npm test`（host 白名单与 400 用例）；[behavior-changes](behavior-changes.md) 有对应 AC |
-| CS-10 | 不写凑数的镜像测试（把常量抄一遍）；主动不测的部分把理由写进 issue-ledger 或测试注释 | 覆盖率数字不是目标；镜像测试让下一个人误以为那里被守住 | 台账 TBD 条目记录未测部分（视觉渲染、z-index 堆叠等） |
+| CS-10 | 不写凑数的镜像测试（把常量抄一遍）；主动不测的部分把理由写进测试注释或已解决台账 | 覆盖率数字不是目标；镜像测试让下一个人误以为那里被守住 | 测试注释与已解决台账记录未测/已收口部分（视觉渲染、z-index 堆叠等） |
 
 ## 与其他分册的分工
 
 - 对外承诺与破坏点 → [behavior-contracts](behavior-contracts.md) / [behavior-changes](behavior-changes.md)
 - 有意不修的边界 → [known-limitations](known-limitations.md)
-- 未收口与待取证 → [issue-ledger](issue-ledger.md)
+- 未解决与待取证 → [未解决台账](issue-ledger-unresolved.md)；已收口档案 → [已解决台账](issue-ledger-resolved.md)
 - 文档与数字纪律 → [documentation-rules](documentation-rules.md)（本分册只管代码与测试）

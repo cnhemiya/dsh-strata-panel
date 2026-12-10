@@ -9,8 +9,8 @@
 | C | [docs/spec/behavior-contracts.md](docs/spec/behavior-contracts.md) | 对外契约（不可破坏的基线） |
 | AC | [docs/spec/behavior-changes.md](docs/spec/behavior-changes.md) | 已接受的对外行为变更（含破坏点） |
 | KL | [docs/spec/known-limitations.md](docs/spec/known-limitations.md) | 有意接受、不修的已知限制 |
-| OPEN / TBD | [docs/spec/issue-ledger.md](docs/spec/issue-ledger.md) | 未收口项 / 待取证项 |
-| FND | [docs/spec/issue-ledger.md](docs/spec/issue-ledger.md) | 已收口的评审发现（编号保留不复用） |
+| OPEN / TBD | [docs/spec/issue-ledger-unresolved.md](docs/spec/issue-ledger-unresolved.md) | 未解决项 / 待取证项 |
+| FND | [docs/spec/issue-ledger-resolved.md](docs/spec/issue-ledger-resolved.md) | 已收口条目（编号保留不复用） |
 | CS | [docs/spec/code-standards.md](docs/spec/code-standards.md) | 代码与测试规范判据 |
 | PR | [docs/spec/privacy-rules.md](docs/spec/privacy-rules.md) | 隐私与机器特定信息判据 |
 | IN | [docs/spec/installation.md](docs/spec/installation.md) | 安装/生效/验证判据 |
@@ -24,7 +24,8 @@
 | behavior-contracts.md | 改路由 / 配置 / 错误形状 / locale 管线之前，先读对应契约 |
 | behavior-changes.md | 追查"行为为何变了"、评估升级或部署影响时 |
 | known-limitations.md | 遇到疑似缺陷时，先查是否属有意不修 |
-| issue-ledger.md | 接手未完成工作、为视觉/真实环境项取证时 |
+| issue-ledger-unresolved.md | 接手未解决工作、为真实环境项取证时 |
+| issue-ledger-resolved.md | 查历史决策、取证与收口依据时 |
 | changelog-rules.md | 发版、写或更新 changelog 时 |
 | documentation-rules.md | 新增/修改文档（手册、DETAIL、截图、导航）时 |
 | code-standards.md | 改代码、加测试、动模块约束/副作用纪律时 |

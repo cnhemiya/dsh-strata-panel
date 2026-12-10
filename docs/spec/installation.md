@@ -13,4 +13,4 @@
 
 - 用户操作视角的安装/使用步骤 → [README](../../README.md) 与 [docs/manual/manual.md](../manual/manual.md)
 - 代理与配置契约 → [behavior-contracts](behavior-contracts.md)
-- 部署未收口项 → [issue-ledger](issue-ledger.md) OPEN-01
+- 部署收口档案 → [已解决台账](issue-ledger-resolved.md) OPEN-01

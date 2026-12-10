@@ -19,9 +19,9 @@
 - 引用规范编号（`C-xx` / `AC-xx` / `KL-xx` / `OPEN-xx`）**不复述内容**
   （编号只在定义处展开一次，见 SPEC.md"取号规则"与 documentation-rules"复述即漂移"）；
   破坏点必须挂 `AC-xx` 链接
-- 只写**已验证**的事实；未复验的改动不写"已完成"，写进 issue-ledger 的 OPEN
+- 只写**已验证**的事实；未复验的改动不写"已完成"，写进未解决台账的 OPEN
 - 数字（用例数等）必须与实测一致——`npm run doc:guard` 会对账 "N 例" 与真实测试计数
-- 已知限制小节指向 `docs/spec/known-limitations.md` 与 `docs/spec/issue-ledger.md`，不另立清单
+- 已知限制小节指向 `docs/spec/known-limitations.md` 与台账两分册，不另立清单
 
 ## 发版动作（顺序）
 

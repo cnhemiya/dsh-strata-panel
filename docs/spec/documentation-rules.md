@@ -39,7 +39,7 @@
 
 - 截图存 `assets/images/`，以相对路径被 DETAIL / 手册引用（doc:guard 校验链接存在）
 - **界面可见行为变化**（状态条元素、面板分区、选项、界面字符串）后检查截图是否过期；
-  过期截图在 issue-ledger 挂 OPEN，更新后收口
+  过期截图在未解决台账挂 OPEN，更新后收口并移入已解决台账
 - 截图只存亮色主题即可（暗色走查已于 2026-12-10 随 TBD-01 收口验证）
 
 ## 行为变更的文档同步顺序
@@ -47,7 +47,7 @@
 1. 登记 `AC-xx`（先于改代码，SPEC 维护规约第 2 条）
 2. 改代码 + 测试
 3. 同步 `docs/DETAIL.md`；面向用户的可见变化同步**手册中英两份**
-4. 已知限制变化同步 `docs/spec/known-limitations.md`；未收口项进 `docs/spec/issue-ledger.md`
+4. 已知限制变化同步 `docs/spec/known-limitations.md`；未解决项进 `docs/spec/issue-ledger-unresolved.md`（收口后移入已解决台账）
 5. 发版时写 changelog（changelog-rules）
 
 ## 术语标准
@@ -69,6 +69,6 @@
   悬空/重复编号（C/AC/KL/OPEN/TBD/FND/CS/PR/IN）、"N 例"与"各 N 键"数字对账、"N 分册"计数、
   版本一致（`版本：`/`Version:`/`版本 v` 与 changelog 文件名/标题）、README/手册双语节数对称、
   changelog 中英两半 `###` 小节对称、README 语言行顺序（中文先于 English）、
-  issue-ledger 状态列词表；新增文档自动纳入扫描（全仓 `.md`）
+  台账（未解决/已解决）状态列词表；新增文档自动纳入扫描（全仓 `.md`）
 - 门禁盲区（暂不覆盖）：KL/OPEN "已修未收口"启发式扫描、文档内嵌取数命令实跑
 - 手册与 DETAIL 不写无取数命令的绝对数字；引用编号不复述条目内容
