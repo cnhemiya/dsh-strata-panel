@@ -15,6 +15,7 @@
 | CS-08 | 测试替身默认不得启用副作用路径：React 替身的 effect 仅在测试传入收集器时执行；`fetch` 必须显式 stub | 真实踩坑：首渲染测试触发真实轮询链（定时器 + 真实 fetch），整套件挂起 | 套件应在秒级结束（取数：`npm test` 的 duration_ms）；变慢先查此条 |
 | CS-09 | 给代理新增转发目标或参数属于契约变更：先登记 AC，再改代码，再补 host 测试 | C-01 只读边界不得被"顺手加一个"侵蚀 | `npm test`（host 白名单与 400 用例）；[behavior-changes](behavior-changes.md) 有对应 AC |
 | CS-10 | 不写凑数的镜像测试（把常量抄一遍）；主动不测的部分把理由写进测试注释或已解决台账 | 覆盖率数字不是目标；镜像测试让下一个人误以为那里被守住 | 测试注释与已解决台账记录未测/已收口部分（视觉渲染、z-index 堆叠等） |
+| CS-11 | 状态条（`.spDock` / `.spBar`）必须沿用宿主状态栏插件药丸皮肤，与 StatsPills / ContextMeter 同形：透明底、无边框、无阴影、`--dsw-radius-sm` 圆角、`1px 8px` 内边距、`--dsh-content-font-size-secondary` 字号与 `calc(20px + --dsh-content-font-delta-secondary)` 行高、`--dsw-alias-label-tertiary` 常态色、悬停与 `aria-expanded="true"` 取 `--dsw-alias-interactive-bg-hover` + `--dsw-alias-label-secondary`；语义色只用于状态灯与错误/过期文本；状态条不得使用 `bg-layer-*`、`border-l1`、`elevation-*` 造卡片感（详情面板浮层不受此限） | 宿主状态栏插件均为药丸形态，卡片形态破坏状态栏视觉一致性（2026-12-13 改，登记见 AC-06） | `grep -n "'.spBar{" client.js` 命中行含 `border:none` 与 `background:transparent`，且不含 `border:1px`、`box-shadow`、`bg-layer` |
 
 ## 与其他分册的分工
 

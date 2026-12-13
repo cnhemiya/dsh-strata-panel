@@ -24,6 +24,9 @@
 - 状态灯：**黄 = 运行**（读取 prompt / 生成 / 排队），**绿 = 空闲**，**红 = Strata 不可达**，灰 = 加载中或模型未加载
 - "Strata" 标识 + 当前状态（空闲 / 读取中 / 生成中 / 排队 / 未加载 / 加载中 / Strata 不可达）
 - 生成中的实时解码速率（tok/s）、排队数、GPU 利用率
+- 视觉形态沿用宿主状态栏插件的药丸皮肤（在居中 dock 行内与 StatsPills / ContextMeter
+  并排）；判据见 [CS-11](spec/code-standards.md)，变更登记见
+  [AC-06](spec/behavior-changes.md)
 
 **异常呈现**：
 
