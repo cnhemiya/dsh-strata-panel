@@ -1,6 +1,6 @@
 # Strata 监控面板 使用手册
 
-版本 v1.1.0 · 面向 DSH Web 界面使用者。技术实现见 [docs/DETAIL.md](../DETAIL.md)，规范体系见 [SPEC.md](../../SPEC.md)。
+版本 v1.2.0 · 面向 DSH Web 界面使用者。技术实现见 [docs/DETAIL.md](../DETAIL.md)，规范体系见 [SPEC.md](../../SPEC.md)。
 
 ## 1. 这是什么
 

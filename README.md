@@ -1,6 +1,6 @@
 # Strata 监控面板（dsh-strata-panel）
 
-版本：1.1.0 · 语言：[中文](README.md) | [English](README.en.md) · [GitHub](https://github.com/cnhemiya/dsh-strata-panel)
+版本：1.2.0 · 语言：[中文](README.md) | [English](README.en.md) · [GitHub](https://github.com/cnhemiya/dsh-strata-panel)
 
 DSH（DeepSeek Harness）Web 插件：在输入框下方提供 **Strata Terminal 监视面板**——状态条常驻、
 点击向上展开详情面板，实时查看 Strata 推理服务器的模型、请求、解码速度、GPU 与累计统计。
