@@ -351,7 +351,11 @@ window.__ModuleLoader__.load({
       '.spRow{display:flex;justify-content:space-between;gap:8px;padding:2px 0;font-size:12.5px}',
       '.spKey{color:var(--dsw-alias-label-secondary)}',
       '.spVal{color:var(--dsw-alias-label-primary);font-variant-numeric:tabular-nums;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
-      '.spMeter{height:4px;margin-top:2px;border-radius:2px;background:var(--dsw-alias-bg-layer-2);overflow:hidden}',
+      // The track must stay visible in both themes: light-theme bg-layer-1/2/3
+      // are all pure white, so a layer token would make the track invisible and
+      // leave the near-black brand fill reading as a stray black gap. border-l3
+      // is the host ContextMeter ring-track token (defined per theme).
+      '.spMeter{height:4px;margin-top:2px;border-radius:2px;background:var(--dsw-alias-border-l3);overflow:hidden}',
       '.spMeterFill{height:100%;border-radius:2px;background:var(--dsw-alias-brand-primary)}',
       '.spBlock{margin-top:12px}',
       '.spSparks{display:flex;gap:16px;flex-wrap:wrap}',

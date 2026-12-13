@@ -95,6 +95,15 @@ function findByClass(tree, classPart) {
   return found;
 }
 
+function parentOf(tree, target) {
+  let found = null;
+  walk(tree, (el) => {
+    if (found) return;
+    if ((el.children || []).includes(target)) found = el;
+  });
+  return found;
+}
+
 function containsText(tree, text) {
   let found = false;
   walk(tree, (el) => {
@@ -238,6 +247,26 @@ describe('client module wiring', () => {
     for (const dispose of disposers) dispose();
     assert.equal(doc.tags.length, 0, 'style tag removed on disposal');
   });
+
+  test('the context meter track uses a per-theme token, never a white layer color', () => {
+    // Regression lock for the "black gap" report: light theme defines
+    // bg-layer-1/2/3 as pure white, so a layer-token track is invisible and
+    // the near-black brand fill reads as a stray black bar between rows.
+    doc.tags.length = 0;
+    const { disposers } = runApply();
+    const cssText = doc.tags[0].textContent;
+    assert.match(
+      cssText,
+      /\.spMeter\{[^}]*background:var\(--dsw-alias-border-l3\)/,
+      'meter track uses the host ring-track token (visible in light and dark)',
+    );
+    assert.doesNotMatch(
+      cssText,
+      /\.spMeter\{[^}]*--dsw-alias-bg-layer-2/,
+      'meter track must not use a layer token (white in light theme)',
+    );
+    for (const dispose of disposers) dispose();
+  });
 });
 
 describe('StrataPanel first render', () => {
@@ -298,6 +327,48 @@ describe('DetailPanel rendering', () => {
     assert.ok(containsText(tree, '选项'));
     assert.equal(countByClass(tree, 'spOpts'), 0, 'options block collapsed');
     assert.equal(countByClass(tree, 'spOptsBtn'), 1, 'options button present');
+  });
+
+  test('the context meter locks its DOM slot: wrapper after the usage row, clamped fill, omitted without data', () => {
+    // With usage known (500000/1048576 = 47.7%): the meter sits in an
+    // unstyled wrapper directly after the usage row — the slot the "black
+    // gap" report pointed at — with the fill width clamped to the percentage.
+    const tree = mod.__test.DetailPanel(detailProps());
+    const meter = findByClass(tree, 'spMeter');
+    assert.ok(meter, 'meter rendered when usage is known');
+    assert.equal(meter.props['aria-hidden'], true, 'meter is decorative only');
+    const wrapper = parentOf(tree, meter);
+    assert.ok(wrapper, 'meter lives in its own wrapper node');
+    assert.equal(wrapper.props.className, undefined, 'wrapper carries no class of its own');
+    assert.equal(wrapper.children.length, 2, 'wrapper holds exactly [usage row, meter]');
+    const [usageRow, meterChild] = wrapper.children;
+    assert.equal(meterChild, meter, 'meter is the wrapper second child');
+    assert.ok(usageRow.props.className.includes('spRow'), 'first child is the usage row');
+    assert.ok(containsText(usageRow, '上下文占用'), 'usage row is the context-usage row');
+    const fill = findByClass(tree, 'spMeterFill');
+    assert.equal(fill.props.style.width, '47.7%', 'fill width equals the usage percentage');
+
+    // Over capacity: the fill clamps to 100% instead of overflowing the track.
+    const over = mod.__test.DetailPanel(detailProps({
+      snap: {
+        ...sampleSnap,
+        live: { ...sampleSnap.live, prompt_tokens: sampleSnap.engine.max_context * 2 },
+      },
+    }));
+    assert.equal(findByClass(over, 'spMeterFill').props.style.width, '100.0%', 'fill clamps at 100%');
+
+    // Without prompt tokens or a request fallback: no meter at all, so the
+    // slot between the usage row and the next rows cannot reappear as an
+    // artifact when usage is unknown.
+    const unknown = mod.__test.DetailPanel(detailProps({
+      snap: {
+        ...sampleSnap,
+        live: { ...sampleSnap.live, prompt_tokens: undefined },
+        requests: [],
+      },
+    }));
+    assert.equal(findByClass(unknown, 'spMeter'), null, 'no meter without usage data');
+    assert.ok(containsText(unknown, '上下文占用'), 'usage row still rendered as a dash');
   });
 
   test('shows the stale banner when disconnected with a last snapshot', () => {
