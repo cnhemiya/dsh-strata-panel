@@ -1,6 +1,6 @@
 # Strata Monitor Panel (dsh-strata-panel)
 
-Version: 1.0.0 · Language: [中文](README.md) | [English](README.en.md) · [GitHub](https://github.com/cnhemiya/dsh-strata-panel)
+Version: 1.1.0 · Language: [中文](README.md) | [English](README.en.md) · [GitHub](https://github.com/cnhemiya/dsh-strata-panel)
 
 A DSH (DeepSeek Harness) Web plugin that adds a **Strata Terminal monitor panel** below the composer:
 a resident status strip plus an upward-opening detail panel with live model, request, decode-speed,
@@ -72,7 +72,7 @@ The `strata-panel` row of `cordis.patch.yml` (restart DSH after changes):
 
 | Task | Command |
 |---|---|
-| Tests | `npm test` (node:test, 60 tests) |
+| Tests | `npm test` (node:test, 62 tests) |
 | Regenerate strings | `npm run build:locale` (required after editing `locale/ui/*.json`) |
 | Documentation checks | `npm run doc:guard` |
 

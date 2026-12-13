@@ -10,7 +10,7 @@ Client 半在 composer dock 渲染状态条 + 向上浮层详情面板。以目�
 
 | 操作 | 命令 |
 |---|---|
-| 测试 | `npm test`（node:test，当前 60 例） |
+| 测试 | `npm test`（node:test，当前 62 例） |
 | 界面字符串生成 | `npm run build:locale`（改 `locale/ui/*.json` 后**必须**跑） |
 | 文档自检 | `npm run doc:guard` |
 | 语法检查 | `node --check client.js && node --check index.js` |
