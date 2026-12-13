@@ -134,22 +134,28 @@ const pkgVersion = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).
 // The trailing lookahead rejects suffixed versions (e.g. Strata's v0.2.29-62-g…);
 // only bare X.Y.Z declarations are reconciled against package.json.
 const versionRe = /(?:版本|Version)[：: ]?\s*`?v?(\d+\.\d+\.\d+)(?![-\d.])/g;
+// One changelog volume per version: historical volumes stay in the tree, so
+// they are exempt from package.json reconciliation; the directory must still
+// carry a volume for the current version, and every title matches its filename.
+let currentChangelogSeen = false;
 for (const [doc, text] of texts) {
   for (const m of text.matchAll(versionRe)) {
     if (m[1] !== pkgVersion) {
       report(doc, `版本不一致：文档写 ${m[1]}，package.json 为 ${pkgVersion}`);
     }
   }
-  // changelog filename and title must carry the package version
   const rel = relative(root, doc);
   const fileMatch = rel.match(/^docs\/changelog\/changelog-v(\d+\.\d+\.\d+)\.md$/);
-  if (fileMatch && fileMatch[1] !== pkgVersion) {
-    report(doc, `changelog 文件名版本 ${fileMatch[1]} 与 package.json ${pkgVersion} 不一致`);
+  if (fileMatch) {
+    const title = text.split('\n', 1)[0].match(/v(\d+\.\d+\.\d+)/);
+    if (title && title[1] !== fileMatch[1]) {
+      report(doc, `changelog 标题版本 ${title[1]} 与文件名 ${fileMatch[1]} 不一致`);
+    }
+    if (fileMatch[1] === pkgVersion) currentChangelogSeen = true;
   }
-  const title = text.split('\n', 1)[0].match(/v(\d+\.\d+\.\d+)/);
-  if (title && title[1] !== pkgVersion) {
-    report(doc, `changelog 标题版本 ${title[1]} 与 package.json ${pkgVersion} 不一致`);
-  }
+}
+if (!currentChangelogSeen) {
+  report(join(root, 'package.json'), `缺少当前版本 ${pkgVersion} 的 changelog 卷`);
 }
 
 // --- 7. bilingual symmetry (README / manual) ---

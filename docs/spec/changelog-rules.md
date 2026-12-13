@@ -4,8 +4,10 @@
 
 ## 文件与命名
 
-- 路径：`docs/changelog/changelog-v<版本>.md`，一版一文件；版本与 `package.json` `version` 一致
-- 文件名、文内标题的版本号必须与 package.json 对账一致（不一致视为发版未完成）
+- 路径：`docs/changelog/changelog-v<版本>.md`，一版一文件，历史卷留目录；当前版本卷与
+  `package.json` `version` 一致
+- 每卷标题与文件名自洽，且目录内必须存在与 package.json 当前版本一致的卷（缺当前卷视为
+  发版未完成；历史卷豁免对账，判据见 `scripts/doc_guard.js`）
 
 ## 语言与结构
 
