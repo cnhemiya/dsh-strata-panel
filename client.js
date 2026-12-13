@@ -329,20 +329,25 @@ window.__ModuleLoader__.load({
     // </ui-locales>
 
     const css = [
-      '.spDock{box-sizing:border-box;width:calc(100% - var(--dsh-composer-side-clearance, 16px) * 2 - var(--dsh-composer-dock-inset, 8px) * 4);margin:0 auto}',
-      // Width comes from the inline style (user setting); no CSS max-width here.
-      '.spBar{display:flex;align-items:center;gap:10px;height:36px;margin:0 0 0 auto;padding:4px 5px 4px 12px;border:1px solid var(--dsw-alias-border-l1);border-radius:var(--dsw-radius-md);background:var(--dsw-alias-bg-layer-1);box-shadow:var(--dsw-elevation-panel);color:var(--dsw-alias-label-primary);font:inherit;font-size:13px;cursor:pointer}',
+      // Shrink-wraps the pill so it sits inline with the host StatsPills /
+      // ContextMeter entries in the centered dock row (host `.dock` flex).
+      '.spDock{display:inline-flex;align-items:center;min-width:0}',
+      // Pill skin mirrors the host stat pills (ui-chat StatsPills `.pill`,
+      // ContextMeter `.trigger`): borderless, transparent, secondary-size
+      // tertiary reading; hover/expanded take the interactive-bg-hover pair.
+      // The width cap comes from the inline style (user setting).
+      '.spBar{display:inline-flex;align-items:center;gap:6px;box-sizing:border-box;max-width:100%;padding:1px 8px;border:none;border-radius:var(--dsw-radius-sm);background:transparent;color:var(--dsw-alias-label-tertiary);font:inherit;font-size:var(--dsh-content-font-size-secondary, 13px);font-variant-numeric:tabular-nums;line-height:calc(20px + var(--dsh-content-font-delta-secondary, 0px));white-space:nowrap;cursor:pointer}',
+      '.spBar:hover,.spBar[aria-expanded="true"]{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-secondary)}',
       '.spDot{flex:none;width:8px;height:8px;border-radius:999px;background:var(--dsw-alias-state-idle-primary)}',
       '.spDotOk{background:var(--dsw-alias-state-success-primary)}',
       '.spDotWarn{background:var(--dsw-alias-state-warn-primary)}',
       '.spDotErr{background:var(--dsw-alias-state-error-primary)}',
-      '.spBrand{flex:none;font-size:13px;font-weight:500;color:var(--dsw-alias-label-primary)}',
-      '.spState{flex:none;color:var(--dsw-alias-label-secondary)}',
-      '.spMeta{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dsw-alias-label-secondary);font-variant-numeric:tabular-nums}',
+      '.spBrand{flex:none}',
+      '.spState{flex:none}',
+      '.spMeta{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
       '.spErr{color:var(--dsw-alias-state-error-primary)}',
       '.spStale{color:var(--dsw-alias-state-warn-primary)}',
-      '.spChevron{flex:none;display:inline-flex;align-items:center;justify-content:center;color:var(--dsw-alias-label-secondary)}',
-      '.spBar:hover .spChevron{color:var(--dsw-alias-label-primary)}',
+      '.spChevron{flex:none;display:inline-flex;align-items:center;justify-content:center}',
       '.spPanel{box-sizing:border-box;width:100%;padding:12px 14px;border:1px solid var(--dsw-alias-border-l1);border-radius:var(--dsw-radius-md);background:var(--dsw-alias-bg-layer-1);box-shadow:var(--dsw-elevation-panel)}',
       '.spStaleBanner{margin-bottom:10px;padding:6px 8px;border-radius:6px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-state-warn-primary);font-size:12px}',
       '.spGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 20px}',
