@@ -13,3 +13,6 @@
 | AC-07 | 详情面板硬件区标签 | 「CPU」 | 「CPU利用率」（英文 `CPU usage`，与「GPU 利用率 / GPU usage」措辞对齐）；状态条 meta 项 `barItem.cpu` 不变 | 无（纯措辞变更，无外部调用方）；自查：展开详情面板看硬件区，或 `grep -n "hw.cpu" locale/ui/zh.json` | OPEN-02 |
 | AC-08 | 详情面板累计统计标签（中文） | 「Prompt tokens」「输出 tokens」 | 「提示词词元」「输出词元」（tokens→词元 术语统一；英文界面字符串与 `live.prompt` / `req.prompt` 的「Prompt」标签不变） | 无（纯中文措辞变更，无外部调用方）；自查：展开详情面板看累计统计区，或 `grep -n "totals.promptTokens" locale/ui/zh.json` | OPEN-03 |
 | AC-09 | 详情面板硬件区标签空格 | 「CPU利用率」 | 「CPU 利用率」（与「GPU 利用率」及英文 `CPU usage` 的空格风格对齐） | 无（纯措辞变更，无外部调用方）；自查：展开详情面板看硬件区，或 `grep -n "hw.cpu" locale/ui/zh.json` | OPEN-04 |
+| AC-10 | 详情面板当前请求标签 | 「Prompt」 | 「提示词」（中文界面；英文 `Prompt` 与最近请求列 `req.prompt` 的「Prompt」不变） | 无（纯措辞变更，无外部调用方）；自查：展开详情面板看当前请求区，或 `grep -n "live.prompt" locale/ui/zh.json` | OPEN-05 |
+| AC-11 | Prefill 速率标签（中文） | 「Prefill 速率」 | 「预填充速率」（`live.prefill` 与 `barItem.prefill` 两键同改；英文 `Prefill speed` 不变） | 无（纯措辞变更，无外部调用方）；自查：展开详情面板看当前请求区，或 `grep -n "live.prefill" locale/ui/zh.json` | OPEN-06 |
+| AC-12 | 最近请求列头 | 「Prompt」 | 「提示词」（中文界面；英文 `Prompt` 不变） | 无（纯措辞变更，无外部调用方）；自查：展开详情面板看最近请求列头，或 `grep -n "req.prompt" locale/ui/zh.json` | — |
