@@ -49,7 +49,7 @@
   "hw.gpuMem": "显存",
   "hw.gpuTemp": "GPU 温度",
   "hw.gpuPower": "GPU 功耗",
-  "hw.cpu": "CPU利用率",
+  "hw.cpu": "CPU 利用率",
   "hw.ram": "内存占用",
   "trend.tokS": "tok/s 趋势",
   "trend.gpu": "GPU 利用率趋势",
