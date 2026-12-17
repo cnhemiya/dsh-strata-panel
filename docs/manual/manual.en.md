@@ -1,6 +1,6 @@
 # Strata Monitor Panel — User Manual
 
-Version v1.2.1 · For DSH Web GUI users. Technical details: [docs/DETAIL.md](../DETAIL.md); the spec
+Version v1.2.2 · For DSH Web GUI users. Technical details: [docs/DETAIL.md](../DETAIL.md); the spec
 system: [SPEC.md](../../SPEC.md). The Chinese manual: [manual.md](manual.md).
 
 ## 1. What this is
