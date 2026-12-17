@@ -12,3 +12,4 @@
 | AC-06 | 状态条视觉形态 | 右对齐卡片形态：36px 高、1px 边框、`bg-layer-1` 背景、面板阴影 | 宿主状态栏插件药丸形态（透明底、无边框、无阴影），收缩包裹、在居中 dock 行内与 StatsPills / ContextMeter 并排；皮肤令牌判据见 CS-11 | 无外部调用方，纯视觉；习惯右对齐卡片形态的用户需适应新形态；自查：截图 `assets/images/status-bar.png` | CS-11 |
 | AC-07 | 详情面板硬件区标签 | 「CPU」 | 「CPU利用率」（英文 `CPU usage`，与「GPU 利用率 / GPU usage」措辞对齐）；状态条 meta 项 `barItem.cpu` 不变 | 无（纯措辞变更，无外部调用方）；自查：展开详情面板看硬件区，或 `grep -n "hw.cpu" locale/ui/zh.json` | OPEN-02 |
 | AC-08 | 详情面板累计统计标签（中文） | 「Prompt tokens」「输出 tokens」 | 「提示词词元」「输出词元」（tokens→词元 术语统一；英文界面字符串与 `live.prompt` / `req.prompt` 的「Prompt」标签不变） | 无（纯中文措辞变更，无外部调用方）；自查：展开详情面板看累计统计区，或 `grep -n "totals.promptTokens" locale/ui/zh.json` | OPEN-03 |
+| AC-09 | 详情面板硬件区标签空格 | 「CPU利用率」 | 「CPU 利用率」（与「GPU 利用率」及英文 `CPU usage` 的空格风格对齐） | 无（纯措辞变更，无外部调用方）；自查：展开详情面板看硬件区，或 `grep -n "hw.cpu" locale/ui/zh.json` | OPEN-04 |

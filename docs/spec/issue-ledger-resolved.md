@@ -14,3 +14,4 @@
 | FND-03 | ✅ 已修（2026-12-13） | 亮色主题下展开面板"上下文占用"与"已生成"之间出现"黑色间隔"：`.spMeter` 轨道用 `--dsw-alias-bg-layer-2`，而亮色主题 layer-1/2/3 令牌均为纯白，轨道不可见；填充色 `--dsw-alias-brand-primary` 亮色下近黑，两行之间只剩黑色短条，观感如黑色间隔 | 轨道改用双主题均可见的 `--dsw-alias-border-l3`（宿主 ContextMeter 环形轨道同令牌）；`test/client.test.js` 增加回归锁定，`npm test` 全绿 |
 | OPEN-02 | ✅ 已修（2026-12-17） | AC-07 将 `hw.cpu` 改为「CPU利用率」后，`assets/images/panel.png` 硬件区仍显示旧标签「CPU」，截图过期 | 用户重截详情面板并核对：硬件区显示「CPU利用率」；入库前过目无机器特定信息（PR-03）；手册与 DETAIL 已同步（AC-07） |
 | OPEN-03 | ✅ 已修（2026-12-17） | AC-08 将 `totals.promptTokens` / `totals.outputTokens` 改为「提示词词元」/「输出词元」后，`assets/images/panel.png` 累计统计区仍显示旧标签，截图过期 | 用户重截详情面板并核对：累计统计区显示「提示词词元」「输出词元」（硬件区「CPU利用率」同屏在位）；入库前过目无机器特定信息（PR-03）；手册与 DETAIL 已同步（AC-08） |
+| OPEN-04 | ✅ 已修（2026-12-17） | AC-09 将 `hw.cpu` 改为「CPU 利用率」（加空格）后，`assets/images/panel.png` 硬件区仍显示无空格旧形态，截图过期 | 用户重截详情面板并核对：硬件区显示「CPU 利用率」（累计统计「提示词词元 / 输出词元」同屏在位）；入库前过目无机器特定信息（PR-03）；手册与 DETAIL 已同步（AC-09） |
