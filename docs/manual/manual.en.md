@@ -54,7 +54,7 @@ An upward-opening overlay anchored to the right edge of the composer area. Secti
 | Engine | Model, context length, KV cache, engine version, speculative decoding (spec / MTP) |
 | Current request | State, prompt tokens, context usage (percent of max_context + meter), generated/limit, elapsed, decode speed, prefill speed, cache reuse |
 | Totals | Requests, prompt tokens, output tokens, prefix reuse, draft acceptance, average decode |
-| Hardware | GPU usage, VRAM, GPU temperature, GPU power, CPU, memory used |
+| Hardware | GPU usage, VRAM, GPU temperature, GPU power, CPU usage, memory used |
 | Trends | Last minute of tok/s and GPU usage sparklines (current value in the label) |
 | Recent requests | Last 8: time, duration, prompt (cached reuse in parentheses), output, tok/s, hit rate, finish reason (localized) |
 
