@@ -49,7 +49,7 @@
   "hw.gpuMem": "VRAM",
   "hw.gpuTemp": "GPU temperature",
   "hw.gpuPower": "GPU power",
-  "hw.cpu": "CPU",
+  "hw.cpu": "CPU usage",
   "hw.ram": "Memory used",
   "trend.tokS": "tok/s trend",
   "trend.gpu": "GPU usage trend",
