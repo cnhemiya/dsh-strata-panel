@@ -4,7 +4,7 @@ Version: 1.2.3 · Language: [中文](README.md) | [English](README.en.md) · [Gi
 
 [![License: MulanPSL-2](https://img.shields.io/badge/License-MulanPSL--2-blue)](LICENSE)
 
-A DSH (DeepSeek Harness) Web plugin that adds a **Strata Terminal monitor panel** below the composer:
+A DSH (DeepSeek Harness) Web plugin that adds a **Strata Monitor panel** below the composer:
 a resident status strip plus an upward-opening detail panel with live model, request, decode-speed,
 GPU, and totals information from your Strata inference server. Plain JS ESM, zero runtime dependencies;
 read-only monitoring — it never sends control commands.
@@ -29,7 +29,7 @@ read-only monitoring — it never sends control commands.
 
 ## Install
 
-Prerequisites: DSH (web UI) is installed, and the DSH host can reach your Strata Terminal server.
+Prerequisites: DSH (web UI) is installed, and the DSH host can reach your Strata Monitor server.
 
 ### Plugin management (local directory)
 

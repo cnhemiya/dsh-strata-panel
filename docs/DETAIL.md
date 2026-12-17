@@ -1,6 +1,6 @@
 # Strata 监控面板（dsh-strata-panel）
 
-在 DSH Web 页面的输入框下方（`conversation.composer.dock`）常驻一条 **Strata Terminal**
+在 DSH Web 页面的输入框下方（`conversation.composer.dock`）常驻一条 **Strata Monitor**
 监控状态条，点击整条状态栏（或右侧箭头）展开/收起详情面板，Esc 或点击面板外部收起；
 面板打开时焦点移入面板（`role="dialog"`），关闭时焦点回到状态条。
 数据全部来自 Strata 服务器的只读监控 API（`GET /metrics`），不涉及任何控制类端点。
@@ -82,7 +82,7 @@ localStorage，留空 = 使用服务器配置的默认地址）。注意：配�
 
 | 键 | 默认 | 说明 |
 |---|---|---|
-| `baseUrl` | `http://127.0.0.1:8080` | Strata Terminal 服务器地址（文档默认监听；按实际部署修改） |
+| `baseUrl` | `http://127.0.0.1:8080` | Strata Monitor 服务器地址（文档默认监听；按实际部署修改） |
 | `apiKey` | 空 | 服务器设了 api_key 时填写 |
 | `timeoutMs` | `5000` | 单次上游请求超时 |
 | `cacheMs` | `800` | 成功响应缓存时长，`0` 关闭缓存（上限 60000） |

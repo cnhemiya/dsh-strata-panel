@@ -6,7 +6,7 @@
 
 ### 概述
 
-dsh-strata-panel 首个正式版本：DSH（DeepSeek Harness）Web 插件，在输入框下方提供 Strata Terminal
+dsh-strata-panel 首个正式版本：DSH（DeepSeek Harness）Web 插件，在输入框下方提供 Strata Monitor
 监视面板。纯 JS ESM、零运行时依赖；Host 半把 Strata 的只读 `GET /metrics` 代理为 DSH Web 同源路由
 （Strata 服务器不发 CORS 头，浏览器无法直连），Client 半在 composer dock 渲染状态条与向上展开的
 浮层详情面板。
@@ -57,7 +57,7 @@ MulanPSL-2（木兰宽松许可证第2版）
 ### Overview
 
 First stable release of dsh-strata-panel: a DSH (DeepSeek Harness) Web plugin that adds a Strata
-Terminal monitor panel below the composer. Plain JS ESM with zero runtime dependencies; the Host half
+Monitor panel below the composer. Plain JS ESM with zero runtime dependencies; the Host half
 proxies Strata's read-only `GET /metrics` over a same-origin DSH web route (the Strata server sends no
 CORS headers, so the browser cannot fetch it directly), and the Client half renders a status bar plus
 an upward-opening overlay detail panel in the composer dock.

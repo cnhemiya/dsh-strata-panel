@@ -1,13 +1,13 @@
-# Strata Terminal 服务器 API 参考
+# Strata Monitor 服务器 API 参考
 
-> 对象：Strata Terminal 的 Python 服务器（`strata-src/terminal/serve/server.py`）。地址栏的
+> 对象：Strata Monitor 的 Python 服务器（`strata-src/terminal/serve/server.py`）。地址栏的
 > `#monitor` 是它内置 Web UI（`terminal/serve/web/`）的监控标签页，页面每秒轮询 `GET /metrics`。
 >
 > 源码依据：`strata-src/terminal/serve/`（行号随源码版本 `v0.2.29-62-g3c18849d1` 标注）。
 > 文中 curl 例子均实测通过；示例地址用默认监听 `http://127.0.0.1:8080`，按部署替换 host/port。
 >
 > 注意区分：Tauri 桌面 app（`app/host`）另有一套自己的 `/api/monitor` + SSE 推送，
-> 与本文的 terminal 服务器 API 无关。
+> 与本文的 Strata Monitor 服务器 API 无关。
 
 ## 1. 速览
 

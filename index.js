@@ -1,7 +1,7 @@
 /**
  * Host half of the Strata monitor panel bundle.
  *
- * The Strata Terminal server sends no CORS headers, so the browser cannot
+ * The Strata Monitor server sends no CORS headers, so the browser cannot
  * fetch it directly. This half proxies its read-only monitoring endpoint over
  * a same-origin DSH Web route; the Client half polls
  * `/api/strata-panel/metrics` and renders the composer dock entry.

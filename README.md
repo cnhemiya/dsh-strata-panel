@@ -4,7 +4,7 @@
 
 [![License: MulanPSL-2](https://img.shields.io/badge/License-MulanPSL--2-blue)](LICENSE)
 
-DSH（DeepSeek Harness）Web 插件：在输入框下方提供 **Strata Terminal 监控面板**——状态条常驻、
+DSH（DeepSeek Harness）Web 插件：在输入框下方提供 **Strata Monitor 监控面板**——状态条常驻、
 点击向上展开详情面板，实时查看 Strata 推理服务器的模型、请求、解码速度、GPU 与累计统计。
 纯 JS ESM、零运行时依赖；只读监控，不发送任何控制指令。
 
@@ -25,7 +25,7 @@ DSH（DeepSeek Harness）Web 插件：在输入框下方提供 **Strata Terminal
 
 ## 安装
 
-前置：已安装 DSH（Web 界面），且 DSH 主机可访问 Strata Terminal 服务器。
+前置：已安装 DSH（Web 界面），且 DSH 主机可访问 Strata Monitor 服务器。
 
 ### 插件管理安装（本地目录）
 

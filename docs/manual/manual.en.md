@@ -5,7 +5,7 @@ system: [SPEC.md](../../SPEC.md). The Chinese manual: [manual.md](manual.md).
 
 ## 1. What this is
 
-A **Strata Terminal monitor strip** lives below the DSH composer; clicking it opens an upward detail
+A **Strata Monitor strip** lives below the DSH composer; clicking it opens an upward detail
 panel with live status of your Strata inference server: model, current request, decode speed, GPU
 usage, totals, and recent requests. Read-only — it never sends control commands.
 
