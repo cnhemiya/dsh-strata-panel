@@ -1,6 +1,6 @@
 # Strata Monitor Panel (dsh-strata-panel)
 
-Version: 1.2.0 · Language: [中文](README.md) | [English](README.en.md) · [GitHub](https://github.com/cnhemiya/dsh-strata-panel)
+Version: 1.2.1 · Language: [中文](README.md) | [English](README.en.md) · [GitHub](https://github.com/cnhemiya/dsh-strata-panel)
 
 [![License: MulanPSL-2](https://img.shields.io/badge/License-MulanPSL--2-blue)](LICENSE)
 
