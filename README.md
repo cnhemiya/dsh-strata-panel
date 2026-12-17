@@ -2,7 +2,9 @@
 
 版本：1.2.0 · 语言：[中文](README.md) | [English](README.en.md) · [GitHub](https://github.com/cnhemiya/dsh-strata-panel)
 
-DSH（DeepSeek Harness）Web 插件：在输入框下方提供 **Strata Terminal 监视面板**——状态条常驻、
+[![License: MulanPSL-2](https://img.shields.io/badge/License-MulanPSL--2-blue)](LICENSE)
+
+DSH（DeepSeek Harness）Web 插件：在输入框下方提供 **Strata Terminal 监控面板**——状态条常驻、
 点击向上展开详情面板，实时查看 Strata 推理服务器的模型、请求、解码速度、GPU 与累计统计。
 纯 JS ESM、零运行时依赖；只读监控，不发送任何控制指令。
 
@@ -12,7 +14,7 @@ DSH（DeepSeek Harness）Web 插件：在输入框下方提供 **Strata Terminal
 
 ## 功能
 
-- **状态条**：状态灯（黄=运行 / 绿=空闲 / 红=离线 / 灰=其他）、状态文本、可配置 meta
+- **状态条**：状态灯（黄=运行 / 绿=空闲 / 红=离线 / 灰=加载中或未加载）、状态文本、可配置 meta
   （模型名 / 解码速率 / Prefill / GPU 利用率 / GPU 显存 / GPU 温度 / CPU / 内存 / 排队数 / 请求数）
 - **详情面板**：引擎、当前请求（含上下文占用）、累计统计、硬件、tok/s 与 GPU 趋势、最近 8 条请求；
   向上浮层展开，输入框不动；Esc / 外部点击收起
@@ -22,6 +24,8 @@ DSH（DeepSeek Harness）Web 插件：在输入框下方提供 **Strata Terminal
   参数白名单、apiKey 守卫、8 MiB 响应上限
 
 ## 安装
+
+前置：已安装 DSH（Web 界面），且 DSH 主机可访问 Strata Terminal 服务器。
 
 ### 插件管理安装（本地目录）
 
@@ -46,7 +50,7 @@ dsh plugin --profile web add github:cnhemiya/dsh-strata-panel
 
 ## 使用
 
-见使用手册：[中文](docs/manual/manual.md) · [English](docs/manual/manual.en.md)。
+界面操作、选项设置与故障排查见使用手册：[中文](docs/manual/manual.md) · [English](docs/manual/manual.en.md)。
 
 ## 配置
 
@@ -67,6 +71,7 @@ dsh plugin --profile web add github:cnhemiya/dsh-strata-panel
 | 测试 | `npm test`（node:test，62 例） |
 | 界面字符串生成 | `npm run build:locale`（改 `locale/ui/*.json` 后必须跑） |
 | 文档自检 | `npm run doc:guard` |
+| 语法检查 | `node --check client.js && node --check index.js` |
 
 目录：`index.js`（Host 代理）· `client.js`（Client 界面，内嵌界面字符串块为生成产物）·
 `locale/ui/`（界面字符串来源）· `test/` · `docs/spec/`（规范）· `scripts/`。
@@ -77,7 +82,7 @@ dsh plugin --profile web add github:cnhemiya/dsh-strata-panel
 - [AGENTS.md](AGENTS.md) — AI 会话入口
 - [docs/DETAIL.md](docs/DETAIL.md) — 产品与技术文档
 - [docs/manual/manual.md](docs/manual/manual.md) — 使用手册（中 / [英](docs/manual/manual.en.md)）
-- [docs/changelog/changelog-v1.0.0.md](docs/changelog/changelog-v1.0.0.md) — 发版记录
+- [docs/changelog/](docs/changelog/) — 发版记录
 - [docs/references/strata-api.md](docs/references/strata-api.md) — Strata 服务器 API 参考
 
 ## 许可证

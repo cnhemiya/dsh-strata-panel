@@ -2,6 +2,8 @@
 
 Version: 1.2.0 · Language: [中文](README.md) | [English](README.en.md) · [GitHub](https://github.com/cnhemiya/dsh-strata-panel)
 
+[![License: MulanPSL-2](https://img.shields.io/badge/License-MulanPSL--2-blue)](LICENSE)
+
 A DSH (DeepSeek Harness) Web plugin that adds a **Strata Terminal monitor panel** below the composer:
 a resident status strip plus an upward-opening detail panel with live model, request, decode-speed,
 GPU, and totals information from your Strata inference server. Plain JS ESM, zero runtime dependencies;
@@ -13,9 +15,9 @@ read-only monitoring — it never sends control commands.
 
 ## Features
 
-- **Status bar**: status lamp (yellow = running, green = idle, red = offline, gray = other), state
-  text, and a configurable meta area (decode speed / queued / GPU usage / GPU memory / temperature /
-  CPU / memory / model name / request count / prefill)
+- **Status bar**: status lamp (yellow = running, green = idle, red = offline, gray = loading or
+  not loaded), state text, and a configurable meta area (decode speed / queued / GPU usage / GPU
+  memory / temperature / CPU / memory / model name / request count / prefill)
 - **Detail panel**: engine, current request (with context usage), totals, hardware, tok/s and GPU
   trends, last 8 requests; opens upward as an overlay so the composer never moves; Escape / outside
   click to close
@@ -26,6 +28,8 @@ read-only monitoring — it never sends control commands.
   cap
 
 ## Install
+
+Prerequisites: DSH (web UI) is installed, and the DSH host can reach your Strata Terminal server.
 
 ### Plugin management (local directory)
 
@@ -54,7 +58,8 @@ UI-only changes need a page refresh.
 
 ## Usage
 
-See the user manual: [English](docs/manual/manual.en.md) · [中文](docs/manual/manual.md).
+See the user manual for the interface walkthrough, option settings, and troubleshooting:
+[English](docs/manual/manual.en.md) · [中文](docs/manual/manual.md).
 
 ## Configuration
 
@@ -75,6 +80,7 @@ The `strata-panel` row of `cordis.patch.yml` (restart DSH after changes):
 | Tests | `npm test` (node:test, 62 tests) |
 | Regenerate strings | `npm run build:locale` (required after editing `locale/ui/*.json`) |
 | Documentation checks | `npm run doc:guard` |
+| Syntax check | `node --check client.js && node --check index.js` |
 
 Layout: `index.js` (Host proxy) · `client.js` (Client UI; its embedded string block is generated) ·
 `locale/ui/` (source of UI strings) · `test/` · `docs/spec/` (spec volumes) · `scripts/`.
@@ -85,7 +91,7 @@ Layout: `index.js` (Host proxy) · `client.js` (Client UI; its embedded string b
 - [AGENTS.md](AGENTS.md) — AI session entry point
 - [docs/DETAIL.md](docs/DETAIL.md) — product and technical documentation
 - [docs/manual/manual.en.md](docs/manual/manual.en.md) — user manual ([中文](docs/manual/manual.md))
-- [docs/changelog/changelog-v1.0.0.md](docs/changelog/changelog-v1.0.0.md) — release notes
+- [docs/changelog/](docs/changelog/) — release notes
 - [docs/references/strata-api.md](docs/references/strata-api.md) — Strata server API reference
 
 ## License

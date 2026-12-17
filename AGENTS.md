@@ -2,7 +2,7 @@
 
 ## 项目概述
 
-DSH（DeepSeek Harness）Web 插件：**Strata Terminal 监视面板**。纯 JS ESM、零运行时依赖；
+DSH（DeepSeek Harness）Web 插件：**Strata Terminal 监控面板**。纯 JS ESM、零运行时依赖；
 Host 半把 Strata 的只读 `/metrics` 代理为 DSH Web 同源路由（Strata 不发 CORS 头，浏览器不能直连），
 Client 半在 composer dock 渲染状态条 + 向上浮层详情面板。以目录链接方式装入 DSH profile。
 
