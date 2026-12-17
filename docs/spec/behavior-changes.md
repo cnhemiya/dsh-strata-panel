@@ -16,3 +16,4 @@
 | AC-10 | 详情面板当前请求标签 | 「Prompt」 | 「提示词」（中文界面；英文 `Prompt` 与最近请求列 `req.prompt` 的「Prompt」不变） | 无（纯措辞变更，无外部调用方）；自查：展开详情面板看当前请求区，或 `grep -n "live.prompt" locale/ui/zh.json` | OPEN-05 |
 | AC-11 | Prefill 速率标签（中文） | 「Prefill 速率」 | 「预填充速率」（`live.prefill` 与 `barItem.prefill` 两键同改；英文 `Prefill speed` 不变） | 无（纯措辞变更，无外部调用方）；自查：展开详情面板看当前请求区，或 `grep -n "live.prefill" locale/ui/zh.json` | OPEN-06 |
 | AC-12 | 最近请求列头 | 「Prompt」 | 「提示词」（中文界面；英文 `Prompt` 不变） | 无（纯措辞变更，无外部调用方）；自查：展开详情面板看最近请求列头，或 `grep -n "req.prompt" locale/ui/zh.json` | — |
+| AC-13 | 全仓产品名称写法（文档、注释、Plugin Manager 元信息） | 「Strata Terminal」（README 正文、AGENTS.md、DETAIL、手册、strata-api 参考、index.js / cordis.patch.yml 注释、`locale/{zh,en}.json` 元信息、v1.0.0 changelog 残留旧称） | 「Strata Monitor」（英文写作 Strata Monitor strip / panel；上游源码路径 `strata-src/terminal/serve/` 为真实路径保留原样）；UI 字符串与运行时行为不变 | 无（纯术语变更，无外部调用方）；自查：`grep -rn "Strata Terminal" --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=changelog .` 输出为空 | — |
