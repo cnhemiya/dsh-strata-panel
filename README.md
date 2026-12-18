@@ -1,8 +1,8 @@
 # Strata 监控面板（dsh-strata-panel）
 
-版本：1.2.4 · 语言：[中文](README.md) | [English](README.en.md) · [GitHub](https://github.com/cnhemiya/dsh-strata-panel)
+语言：[中文](README.md) | [English](README.en.md) · [GitHub](https://github.com/cnhemiya/dsh-strata-panel)
 
-[![License: MulanPSL-2](https://img.shields.io/badge/License-MulanPSL--2-blue)](LICENSE)
+[![版本](https://img.shields.io/badge/版本-1.2.4-blue)](docs/changelog/changelog-v1.2.4.md) [![License: MulanPSL-2](https://img.shields.io/badge/License-MulanPSL--2-blue)](LICENSE) [![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.3.0--rc.4-green)](https://github.com/deepseek-ai/deepseek-harness)
 
 DSH（DeepSeek Harness）Web 插件：在输入框下方提供 **Strata Monitor 监控面板**——状态条常驻、
 点击向上展开详情面板，实时查看 Strata 推理服务器的模型、请求、解码速度、GPU 与累计统计。

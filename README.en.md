@@ -1,8 +1,8 @@
 # Strata Monitor Panel (dsh-strata-panel)
 
-Version: 1.2.4 · Language: [中文](README.md) | [English](README.en.md) · [GitHub](https://github.com/cnhemiya/dsh-strata-panel)
+Language: [中文](README.md) | [English](README.en.md) · [GitHub](https://github.com/cnhemiya/dsh-strata-panel)
 
-[![License: MulanPSL-2](https://img.shields.io/badge/License-MulanPSL--2-blue)](LICENSE)
+[![Version](https://img.shields.io/badge/version-1.2.4-blue)](docs/changelog/changelog-v1.2.4.md) [![License: MulanPSL-2](https://img.shields.io/badge/License-MulanPSL--2-blue)](LICENSE) [![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.3.0--rc.4-green)](https://github.com/deepseek-ai/deepseek-harness)
 
 A DSH (DeepSeek Harness) Web plugin that adds a **Strata Monitor panel** below the composer:
 a resident status strip plus an upward-opening detail panel with live model, request, decode-speed,
