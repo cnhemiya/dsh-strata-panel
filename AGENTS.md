@@ -21,7 +21,7 @@ Client 半在 composer dock 渲染状态条 + 向上浮层详情面板。以目�
 - `index.js` — Host 半：webServer 路由代理（改动需重启 DSH 生效）
 - `client.js` — Client 半：浏览器模块（刷新页面生效）；**`// <ui-locales>` 块是生成产物，勿手改**
 - `locale/{zh,en}.json` — 插件元信息（`meta`，Plugin Manager 用）与界面字符串来源（`ui` 键）同文件承载
-- `scripts/build-locale.js` — 界面字符串校验+生成；`scripts/doc_guard.js` — 文档自检
+- `scripts/build-locale.js` — 界面字符串校验+生成；`scripts/doc_guard.js` — 文档自检；`scripts/downsample_image.py` — 截图降采样（开发期工具，依赖 Pillow，不入库运行时）
 - `test/` — 4 个 node:test 文件；`docs/spec/` — 规范分册；`docs/DETAIL.md` — 产品文档；`docs/references/strata-api.md` — Strata API 参考（字段语义与单位）
 - `assets/images/` — `docs/DETAIL.md` 引用的截图（状态条 / 详情面板）；`LICENSE` — MulanPSL-2
 - 远程仓库：<https://github.com/cnhemiya/dsh-strata-panel>（开源，MulanPSL-2）
@@ -38,7 +38,7 @@ Client 半在 composer dock 渲染状态条 + 向上浮层详情面板。以目�
 
 - 改构建/生成脚本后必须验证幂等（连跑两次 `cmp` 一致）+ 全量测试；build-locale.js 曾有一版拼接丢失文件头
 - 测试的 React 替身在无收集器时**不得执行** effect 回调，否则首渲染测试触发真实轮询链（定时器 + 真实 fetch）挂起整个套件
-- 判断运行中 DSH 的 Host 模块新旧：`curl` 路由行为探针（见 OPEN-01），不要看进程或日志
+- 判断运行中 DSH 的 Host 模块新旧：已鉴权上下文的路由行为探针（见 IN-03；裸 `curl` 会被鉴权层以 401 拦截，不能判别换代），不要看进程或日志
 - 写文档前先 `npm test` 取真实数字
 
 ## 工作状态与工作目录

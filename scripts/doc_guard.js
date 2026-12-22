@@ -189,9 +189,13 @@ for (const [doc, text] of texts) {
   }
 }
 
-// --- 7c. issue-ledger status column vocabulary ---
-const ledgerPath = join(root, 'docs', 'spec', 'issue-ledger.md');
-if (existsSync(ledgerPath)) {
+// --- 7c. issue-ledger status column vocabulary (split volumes) ---
+for (const ledgerRel of ['issue-ledger-unresolved.md', 'issue-ledger-resolved.md']) {
+  const ledgerPath = join(root, 'docs', 'spec', ledgerRel);
+  if (!existsSync(ledgerPath)) {
+    report(ledgerPath, '缺少台账分册');
+    continue;
+  }
   for (const line of readFileSync(ledgerPath, 'utf8').split('\n')) {
     const m = line.match(/^\|\s*((?:AC|KL|OPEN|TBD|FND|CS|PR|C)-\d{1,3})\s*\|\s*([^|]*)\|/);
     if (!m) continue;
