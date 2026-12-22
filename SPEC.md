@@ -34,11 +34,11 @@
 
 ## 当前基线
 
-- 版本：`1.2.7`（取数：`python3 -c "import json;print(json.load(open('package.json'))['version'])"`）
+- 版本：`1.2.8`（取数：`python3 -c "import json;print(json.load(open('package.json'))['version'])"`）
 - 许可证：MulanPSL-2（见 [LICENSE](LICENSE) 与 package.json `license` 字段）
-- Changelog：[docs/changelog/](docs/changelog/) 目录级登记；现有 `docs/changelog/changelog-v1.0.0.md`、`docs/changelog/changelog-v1.1.0.md`、`docs/changelog/changelog-v1.2.0.md`、`docs/changelog/changelog-v1.2.1.md`、`docs/changelog/changelog-v1.2.2.md`、`docs/changelog/changelog-v1.2.3.md`、`docs/changelog/changelog-v1.2.4.md`、`docs/changelog/changelog-v1.2.5.md`、`docs/changelog/changelog-v1.2.6.md`、`docs/changelog/changelog-v1.2.7.md`；
+- Changelog：[docs/changelog/](docs/changelog/) 目录级登记；现有 `docs/changelog/changelog-v1.0.0.md`、`docs/changelog/changelog-v1.1.0.md`、`docs/changelog/changelog-v1.2.0.md`、`docs/changelog/changelog-v1.2.1.md`、`docs/changelog/changelog-v1.2.2.md`、`docs/changelog/changelog-v1.2.3.md`、`docs/changelog/changelog-v1.2.4.md`、`docs/changelog/changelog-v1.2.5.md`、`docs/changelog/changelog-v1.2.6.md`、`docs/changelog/changelog-v1.2.7.md`、`docs/changelog/changelog-v1.2.8.md`；
   规约见 [docs/spec/changelog-rules.md](docs/spec/changelog-rules.md)
-- git：附注 tag `v1.0.0` 至 `v1.2.7` 已推送 origin（取数：`git ls-remote --tags origin`）
+- git：附注 tag `v1.0.0` 至 `v1.2.8` 已推送 origin（取数：`git ls-remote --tags origin`）
 - 测试：64 例（取数：`npm test`；静态计数：`grep -o "test('" test/*.test.js | wc -l`）
 - 文档自检：`npm run doc:guard` 全 0
 
