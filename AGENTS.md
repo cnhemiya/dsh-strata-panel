@@ -33,6 +33,7 @@ Client 半在 composer dock 渲染状态条 + 向上浮层详情面板。以目�
 - 不要把 Strata 控制类端点（`/load`、`/unload`、`/settings` 等）加进代理（契约 C-01）
 - 不要在文档写无取数命令的绝对数字（如用例数）——`doc:guard` 会对账
 - 不要写内网 IP / 用户名 / 绝对路径等机器特定信息（隐私规则 PR-01~PR-04，见 docs/spec/privacy-rules.md）
+- 不要修改 `screenshots.json`：截图路径清单由用户本人维护；增删截图时只提醒用户更新，不代改
 
 ## 防错清单
 
