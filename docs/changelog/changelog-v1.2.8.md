@@ -14,7 +14,7 @@ DSH Web 同源路由，Client 半在 composer dock 渲染状态条与向上展�
 ### 变更
 
 - **截图收敛**：`assets/images/status-bar.png` 620×64 → 480×50（12381 → 14593 字节），与
-  `panel.png` 的 480 宽显示基线对齐；字节数略升为 LANCZOS 抗锯齿噪声所致，属预期
+  `assets/images/panel.png` 的 480 宽显示基线对齐；字节数略升为 LANCZOS 抗锯齿噪声所致，属预期
 - 无 UI 字符串与运行时行为变化；代理仍只读 `GET /metrics`（契约 C-01）
 
 ### 已知限制
@@ -38,7 +38,7 @@ screenshot; the proxy boundary, polling cache, i18n pipeline, and runtime behavi
 ### Changed
 
 - **Screenshot convergence**: `assets/images/status-bar.png` 620×64 → 480×50 (12381 → 14593 bytes),
-  aligned with the 480-wide display baseline of `panel.png`; the slight byte growth is LANCZOS
+  aligned with the 480-wide display baseline of `assets/images/panel.png`; the slight byte growth is LANCZOS
   anti-aliasing noise and is expected
 - No UI-string or runtime-behavior change; the proxy remains read-only `GET /metrics` (contract C-01)
 
