@@ -17,10 +17,14 @@ const CLIENT_TEMPLATE = [
 
 function makeFixture(zh, en, client = CLIENT_TEMPLATE) {
   const root = mkdtempSync(join(tmpdir(), 'strata-locale-'));
-  mkdirSync(join(root, 'locale', 'ui'), { recursive: true });
+  mkdirSync(join(root, 'locale'), { recursive: true });
   writeFileSync(join(root, 'client.js'), client);
-  writeFileSync(join(root, 'locale', 'ui', 'zh.json'), JSON.stringify(zh));
-  writeFileSync(join(root, 'locale', 'ui', 'en.json'), JSON.stringify(en));
+  const localeFile = (ui) => JSON.stringify({
+    meta: { title: 't', description: 'd', detail: 'docs/DETAIL.md' },
+    ui,
+  });
+  writeFileSync(join(root, 'locale', 'zh.json'), localeFile(zh));
+  writeFileSync(join(root, 'locale', 'en.json'), localeFile(en));
   return root;
 }
 
@@ -111,5 +115,14 @@ describe('buildLocale', () => {
   test('throws when client.js lacks the markers', () => {
     const root = trackFixture(makeFixture({ a: '甲' }, { a: 'one' }, 'plain file\n'));
     assert.throws(() => buildLocale(root), /missing the ui-locales markers/);
+  });
+
+  test('throws when the locale file lacks the ui dictionary', () => {
+    const root = trackFixture(mkdtempSync(join(tmpdir(), 'strata-locale-')));
+    mkdirSync(join(root, 'locale'), { recursive: true });
+    writeFileSync(join(root, 'client.js'), CLIENT_TEMPLATE);
+    writeFileSync(join(root, 'locale', 'zh.json'), JSON.stringify({ meta: {} }));
+    writeFileSync(join(root, 'locale', 'en.json'), JSON.stringify({ meta: {} }));
+    assert.throws(() => buildLocale(root), /missing the ui dictionary/);
   });
 });

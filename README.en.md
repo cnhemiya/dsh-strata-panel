@@ -78,12 +78,12 @@ The `strata-panel` row of `cordis.patch.yml` (restart DSH after changes):
 | Task | Command |
 |---|---|
 | Tests | `npm test` (node:test, 62 tests) |
-| Regenerate strings | `npm run build:locale` (required after editing `locale/ui/*.json`) |
+| Regenerate strings | `npm run build:locale` (required after editing the `ui` key of `locale/{zh,en}.json`) |
 | Documentation checks | `npm run doc:guard` |
 | Syntax check | `node --check client.js && node --check index.js` |
 
 Layout: `index.js` (Host proxy) · `client.js` (Client UI; its embedded string block is generated) ·
-`locale/ui/` (source of UI strings) · `test/` · `docs/spec/` (spec volumes) · `scripts/`.
+`locale/` (`meta` plugin metadata + `ui` source of UI strings) · `test/` · `docs/spec/` (spec volumes) · `scripts/`.
 
 ## Documentation
 

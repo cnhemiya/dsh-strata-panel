@@ -171,14 +171,14 @@ for (const [zhRel, enRel] of [
   }
 }
 
-// --- 7b. UI string key count: "各 N 键" vs locale/ui/*.json ---
+// --- 7b. UI string key count: "各 N 键" vs the ui key of locale/*.json ---
 const dictKeys = (name) => Object.keys(JSON.parse(
-  readFileSync(join(root, 'locale', 'ui', `${name}.json`), 'utf8'),
-)).length;
+  readFileSync(join(root, 'locale', `${name}.json`), 'utf8'),
+).ui).length;
 const zhKeys = dictKeys('zh');
 const enKeys = dictKeys('en');
 if (zhKeys !== enKeys) {
-  report(join(root, 'locale', 'ui'), `键数不一致：zh ${zhKeys} / en ${enKeys}`);
+  report(join(root, 'locale'), `键数不一致：zh ${zhKeys} / en ${enKeys}`);
 }
 for (const [doc, text] of texts) {
   for (const m of text.matchAll(/各\s*(\d+)\s*键/g)) {

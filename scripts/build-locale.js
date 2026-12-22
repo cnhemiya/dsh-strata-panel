@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
- * Regenerates the embedded UI dictionaries in client.js from locale/ui/*.json.
+ * Regenerates the embedded UI dictionaries in client.js from the `ui` key of
+ * locale/zh.json and locale/en.json.
  *
  * The browser module loader cannot import sibling files, so client.js embeds
- * the dictionaries between generator markers. Edit locale/ui/zh.json and
- * locale/ui/en.json, then run: npm run build:locale
+ * the dictionaries between generator markers. Edit the `ui` key of
+ * locale/zh.json and locale/en.json, then run: npm run build:locale
  *
  * The pure helpers (validateDictionaries, renderClientBlock) are exported for
  * the unit tests in test/build-locale.test.js.
@@ -19,7 +20,7 @@ export function validateDictionaries(zh, en) {
   };
   const zk = Object.keys(zh);
   const ek = Object.keys(en);
-  if (!zk.length) fail('locale/ui/zh.json is empty');
+  if (!zk.length) fail('the ui dictionary of locale/zh.json is empty');
   const zhOnly = zk.filter((key) => !ek.includes(key));
   const enOnly = ek.filter((key) => !zk.includes(key));
   if (zhOnly.length || enOnly.length) {
@@ -28,7 +29,7 @@ export function validateDictionaries(zh, en) {
   for (const [name, dict] of [['zh', zh], ['en', en]]) {
     for (const [key, value] of Object.entries(dict)) {
       if (typeof value !== 'string' || !value.trim()) {
-        fail(`locale/ui/${name}.json: "${key}" must be a non-empty string`);
+        fail(`the ui dictionary of locale/${name}.json: "${key}" must be a non-empty string`);
       }
     }
   }
@@ -54,8 +55,15 @@ export function renderClientBlock(client, zh, en) {
 }
 
 export function buildLocale(root) {
-  const zh = JSON.parse(readFileSync(join(root, 'locale', 'ui', 'zh.json'), 'utf8'));
-  const en = JSON.parse(readFileSync(join(root, 'locale', 'ui', 'en.json'), 'utf8'));
+  const readUi = (name) => {
+    const doc = JSON.parse(readFileSync(join(root, 'locale', `${name}.json`), 'utf8'));
+    if (!doc || typeof doc.ui !== 'object' || doc.ui === null) {
+      throw new Error(`locale/${name}.json is missing the ui dictionary`);
+    }
+    return doc.ui;
+  };
+  const zh = readUi('zh');
+  const en = readUi('en');
   const count = validateDictionaries(zh, en);
   const clientPath = join(root, 'client.js');
   writeFileSync(clientPath, renderClientBlock(readFileSync(clientPath, 'utf8'), zh, en));

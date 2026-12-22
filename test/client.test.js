@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const zhDict = JSON.parse(readFileSync(join(root, 'locale', 'ui', 'zh.json'), 'utf8'));
+const zhDict = JSON.parse(readFileSync(join(root, 'locale', 'zh.json'), 'utf8')).ui;
 const zhT = (key) => (zhDict[key] !== undefined ? zhDict[key] : key);
 
 // --- minimal synchronous React stand-in (first render only) ---

@@ -29,7 +29,7 @@ dsh-strata-panel 首个正式版本：DSH（DeepSeek Harness）Web 插件，在�
   "地址 + 参数"分键缓存（默认 800ms、上限 8 条、失败不缓存、8 MiB 响应上限）
 - **多语言管线**：`locale/ui/{zh,en}.json` 为界面字符串来源，`client.js` 内嵌块由
   `npm run build:locale` 生成并校验两语言键集一致
-- **测试与门禁**：62 例 node:test 单元测试（Host 代理 / Client 组件 / locale 一致性 / 生成器）；
+- **测试与门禁**：64 例 node:test 单元测试（Host 代理 / Client 组件 / locale 一致性 / 生成器）；
   `npm run doc:guard` 文档自检（死链 / 文字死链 / 编号 / 重复定义 / 数字 / 版本）
 - **文档体系**：SPEC.md 索引 + docs/spec/ 十分册（契约 / 变更 / 已知限制 / 未解决台账 / 已解决台账 /
   changelog 规约 / 文档规约 / 代码规范 / 隐私规则 / 安装规约）、AGENTS.md、

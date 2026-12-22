@@ -90,8 +90,8 @@ localStorage，留空 = 使用服务器配置的默认地址）。注意：配�
 
 ## 多语言维护
 
-界面字符串的**来源**是 `locale/ui/zh.json` 与 `locale/ui/en.json`（各 91 键，
-构建时校验键集一致、值非空；键数取数：`python3 -c "import json;print(len(json.load(open('locale/ui/zh.json'))))"`）。`client.js` 中 `// <ui-locales>` 标记块内的
+界面字符串的**来源**是 `locale/zh.json` 与 `locale/en.json` 的 `ui` 键（各 91 键，
+构建时校验键集一致、值非空；键数取数：`python3 -c "import json;print(len(json.load(open('locale/zh.json'))['ui']))"`）。`client.js` 中 `// <ui-locales>` 标记块内的
 `const zh` / `const en` 是**生成产物**，不要手改。修改界面字符串后运行：
 
 ```bash
@@ -99,8 +99,8 @@ npm run build:locale
 ```
 
 （浏览器模块加载器无法 import 同目录文件，故字典以生成方式内嵌进 client.js。）
-另有 `locale/en.json` / `locale/zh.json` 承载插件元信息（Plugin Manager 的
-标题/描述/详情文档），与界面字符串分开维护。
+同一文件的 `meta` 键承载插件元信息（Plugin Manager 的标题/描述/详情文档），
+与 `ui` 键同文件维护。
 
 ## 测试
 

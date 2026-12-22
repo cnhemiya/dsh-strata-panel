@@ -68,13 +68,13 @@ dsh plugin --profile web add github:cnhemiya/dsh-strata-panel
 
 | 操作 | 命令 |
 |---|---|
-| 测试 | `npm test`（node:test，62 例） |
-| 界面字符串生成 | `npm run build:locale`（改 `locale/ui/*.json` 后必须跑） |
+| 测试 | `npm test`（node:test，64 例） |
+| 界面字符串生成 | `npm run build:locale`（改 `locale/{zh,en}.json` 的 `ui` 键后必须跑） |
 | 文档自检 | `npm run doc:guard` |
 | 语法检查 | `node --check client.js && node --check index.js` |
 
 目录：`index.js`（Host 代理）· `client.js`（Client 界面，内嵌界面字符串块为生成产物）·
-`locale/ui/`（界面字符串来源）· `test/` · `docs/spec/`（规范）· `scripts/`。
+`locale/`（`meta` 插件元信息 + `ui` 界面字符串来源）· `test/` · `docs/spec/`（规范）· `scripts/`。
 
 ## 文档
 

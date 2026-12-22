@@ -6,7 +6,7 @@
 | 编号 | 判据条款 | 事故来源 | 验证方法 |
 | :-- | :-- | :-- | :-- |
 | CS-01 | `client.js` 必须保持可被浏览器模块加载器装载：无 `import`/JSX/TS，`require` 仅限 `react` 与 `react-dom`；新增 UI 能力必须能在该约束内实现 | 平台约束：加载器不能引用同目录文件；官方模板同样只用这两个依赖 | `grep -n "^import " client.js` 输出为空；`grep -n "require(" client.js` 仅 react / react-dom 两行 |
-| CS-02 | `client.js` 的 `// <ui-locales>` 块是生成产物：界面字符串只改 `locale/ui/*.json` 再 `npm run build:locale`，禁止手改块内内容 | 手改会在下次构建被覆盖，且与 JSON 源漂移（C-04 管线） | `node scripts/build-locale.js` 连跑两次 `cmp` 一致；`npm test`（locale.test.js 对账内嵌块与 JSON 深度相等） |
+| CS-02 | `client.js` 的 `// <ui-locales>` 块是生成产物：界面字符串只改 `locale/{zh,en}.json` 的 `ui` 键再 `npm run build:locale`，禁止手改块内内容 | 手改会在下次构建被覆盖，且与 JSON 源漂移（C-04 管线） | `node scripts/build-locale.js` 连跑两次 `cmp` 一致；`npm test`（locale.test.js 对账内嵌块与 JSON 深度相等） |
 | CS-03 | 零运行时依赖：`package.json` 不得出现 `dependencies` 字段；Host 半只用 Node 全局与注入服务 | 目录链接安装要求自包含；多一个依赖就多一个供应链面 | `python3 -c "import json;assert 'dependencies' not in json.load(open('package.json'))"` 退出码 0 |
 | CS-04 | 每个 effect（组件或 `ctx`）必须返回清理函数，撤销该作用域注册的全部资源（定时器 / 监听器 / 观察器 / 槽位注册） | 泄漏 = 卸载后残留轮询与监听；cordis 契约：注册归属上下文 effect | `npm test`（'polling lifecycle' 用例：cleanup 后在途请求 aborted、无后续轮询） |
 | CS-05 | `setState` updater 必须纯：只计算并返回新值；持久化等副作用写在 updater 之外 | StrictMode / 并发渲染下 updater 可能执行两次，内嵌副作用重复写 | `grep -n "saveWidths(\|saveBarItems(\|saveLang(" client.js` 逐命中确认不在 `set…((prev) =>` 体内 |

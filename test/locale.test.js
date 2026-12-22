@@ -8,8 +8,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (rel) => JSON.parse(readFileSync(join(root, rel), 'utf8'));
 const readText = (rel) => readFileSync(join(root, rel), 'utf8');
 
-const zh = readJson('locale/ui/zh.json');
-const en = readJson('locale/ui/en.json');
+const zh = readJson('locale/zh.json').ui;
+const en = readJson('locale/en.json').ui;
 
 describe('UI locale dictionaries', () => {
   test('key sets are identical across zh and en', () => {
@@ -51,6 +51,12 @@ describe('UI locale dictionaries', () => {
 });
 
 describe('plugin metadata locales', () => {
+  test('the locale file carries exactly meta and ui', () => {
+    for (const rel of ['locale/en.json', 'locale/zh.json']) {
+      assert.deepEqual(Object.keys(readJson(rel)).sort(), ['meta', 'ui']);
+    }
+  });
+
   test('en and zh carry meta title, description, and detail', () => {
     for (const rel of ['locale/en.json', 'locale/zh.json']) {
       const meta = readJson(rel).meta;

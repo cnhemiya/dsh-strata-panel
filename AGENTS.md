@@ -10,8 +10,8 @@ Client 半在 composer dock 渲染状态条 + 向上浮层详情面板。以目�
 
 | 操作 | 命令 |
 |---|---|
-| 测试 | `npm test`（node:test，当前 62 例） |
-| 界面字符串生成 | `npm run build:locale`（改 `locale/ui/*.json` 后**必须**跑） |
+| 测试 | `npm test`（node:test，当前 64 例） |
+| 界面字符串生成 | `npm run build:locale`（改 `locale/{zh,en}.json` 的 `ui` 键后**必须**跑） |
 | 文档自检 | `npm run doc:guard` |
 | 语法检查 | `node --check client.js && node --check index.js` |
 | 安装/更新 | `plugin_manager` 的 `install_bundle`（target = 本目录）；**Host 改动需重启 DSH，Client 改动需刷新页面** |
@@ -20,7 +20,7 @@ Client 半在 composer dock 渲染状态条 + 向上浮层详情面板。以目�
 
 - `index.js` — Host 半：webServer 路由代理（改动需重启 DSH 生效）
 - `client.js` — Client 半：浏览器模块（刷新页面生效）；**`// <ui-locales>` 块是生成产物，勿手改**
-- `locale/ui/{zh,en}.json` — 界面字符串来源；`locale/{zh,en}.json` 是插件元信息（Plugin Manager 用）
+- `locale/{zh,en}.json` — 插件元信息（`meta`，Plugin Manager 用）与界面字符串来源（`ui` 键）同文件承载
 - `scripts/build-locale.js` — 界面字符串校验+生成；`scripts/doc_guard.js` — 文档自检
 - `test/` — 4 个 node:test 文件；`docs/spec/` — 规范分册；`docs/DETAIL.md` — 产品文档；`docs/references/strata-api.md` — Strata API 参考（字段语义与单位）
 - `assets/images/` — `docs/DETAIL.md` 引用的截图（状态条 / 详情面板）；`LICENSE` — MulanPSL-2
@@ -28,7 +28,7 @@ Client 半在 composer dock 渲染状态条 + 向上浮层详情面板。以目�
 
 ## Never 规则
 
-- 不要手改 `client.js` 的 ui-locales 生成块：只改 `locale/ui/*.json` 再 `npm run build:locale`（测试会对账两者）
+- 不要手改 `client.js` 的 ui-locales 生成块：只改 `locale/{zh,en}.json` 的 `ui` 键再 `npm run build:locale`（测试会对账两者）
 - 不要给 `client.js` 加 `import`/`require`（模块加载器仅允许 `react`/`react-dom`，同目录文件无法被引用）；不要加运行时依赖
 - 不要把 Strata 控制类端点（`/load`、`/unload`、`/settings` 等）加进代理（契约 C-01）
 - 不要在文档写无取数命令的绝对数字（如用例数）——`doc:guard` 会对账
