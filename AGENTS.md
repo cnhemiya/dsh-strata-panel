@@ -24,7 +24,7 @@ Client 半在 composer dock 渲染状态条 + 向上浮层详情面板。以目�
 - `scripts/build-locale.js` — 界面字符串校验+生成；`scripts/doc_guard.js` — 文档自检；`scripts/downsample_image.py` — 截图降采样（开发期工具，依赖 Pillow；不在 `files` 内，不随安装包分发）
 - `test/` — 4 个 node:test 文件；`docs/spec/` — 规范分册；`docs/DETAIL.md` — 产品文档；`docs/references/strata-api.md` — Strata API 参考（字段语义与单位）
 - `assets/images/` — `docs/DETAIL.md` 引用的截图（状态条 / 详情面板）；根 `screenshots.json` — 截图路径清单（人工维护）；`LICENSE` — MulanPSL-2
-- 远程仓库：<https://github.com/cnhemiya/dsh-strata-panel>（开源，MulanPSL-2）
+- 远程仓库：origin = <https://github.com/cnhemiya/dsh-strata-panel>（开源，MulanPSL-2）；gitee 镜像 = <https://gitee.com/cnhemiya/dsh-strata-panel>（推送同步规则见 Never 规则）
 
 ## Never 规则
 
@@ -34,6 +34,7 @@ Client 半在 composer dock 渲染状态条 + 向上浮层详情面板。以目�
 - 不要在文档写无取数命令的绝对数字（如用例数）——`doc:guard` 会对账
 - 不要写内网 IP / 用户名 / 绝对路径等机器特定信息（隐私规则 PR-01~PR-04，见 docs/spec/privacy-rules.md）
 - 不要修改 `screenshots.json`：截图路径清单由用户本人维护；增删截图时只提醒用户更新，不代改
+- 不要只推 origin：凡推送必同步 gitee 镜像——分支 `git push gitee main`；本次有新 tag 则一并 `git push gitee --tags`；强推（--force / --force-with-lease）照旧需用户显式授权
 
 ## 防错清单
 
